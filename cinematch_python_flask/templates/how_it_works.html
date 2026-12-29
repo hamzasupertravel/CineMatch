@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How It Works — CineMatch</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">CineMatch</a>
+    <nav><a href="/">Back to Discover</a></nav>
+  </header>
+  <main>
+    <h1>How CineMatch Picks Movies</h1>
+    <p>1. Linear Regression · 2. K-Means Clustering · 3. Simple Neural Network</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Linear Regression</th>
+          <th>K-Means Group</th>
+          <th>Neural Network</th>
+          <th>Combined Match</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recommendations %}
+        <tr>
+          <td>{{ r.title }}</td>
+          <td>{{ r.linear_score }}/10</td>
+          <td>Group {{ r.cluster + 1 }}</td>
+          <td>{{ r.neural_score }}%</td>
+          <td><strong>{{ r.final_score }}%</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

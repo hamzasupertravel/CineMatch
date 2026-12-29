@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CineMatch — Movie Recommender</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">CineMatch</a>
+    <nav>
+      <a href="/">Discover</a>
+      <a href="/how-it-works">How It Works</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="search" method="get" action="/">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search movie or genre..." />
+      <select name="region">
+        <option value="">All Regions</option>
+        <option value="Bollywood" {% if region == 'Bollywood' %}selected{% endif %}>Bollywood</option>
+        <option value="Hollywood" {% if region == 'Hollywood' %}selected{% endif %}>Hollywood</option>
+      </select>
+      <button type="submit">Filter</button>
+    </form>
+
+    <h2>Recommended For You</h2>
+    <div class="grid">
+      {% for r in recommendations %}
+      <div class="card">
+        <small>{{ r.region }} · {{ r.media_type }} · Group {{ r.cluster + 1 }}</small>
+        <h3><a href="/movie/{{ r.id }}">{{ r.title }}</a></h3>
+        <p>Predicted: {{ r.linear_score }}/10 · Match: {{ r.final_score }}%</p>
+        <div class="actions">
+          <form method="post" action="/like/{{ r.id }}"><button type="submit">Like</button></form>
+          <form method="post" action="/dislike/{{ r.id }}"><button type="submit">Dislike</button></form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>Full Catalog ({{ movies|length }})</h2>
+    <div class="grid">
+      {% for m in movies %}
+      <div class="card">
+        <small>{{ m.region }} · {{ m.year }} · IMDb {{ m.avg_rating }}</small>
+        <h3><a href="/movie/{{ m.id }}">{{ m.title }}</a></h3>
+        <p>{{ m.genres.replace('|', ', ') }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>
